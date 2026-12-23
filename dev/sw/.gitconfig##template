@@ -1,5 +1,5 @@
 [user]
 	name = Thibaut Frain
 	email = {{ env.YADM_EMAIL_WORK }}
-[url "git@github-sw:"]
-	insteadOf = git@github.com:
+[core]
+	sshCommand = ssh -i ~/.ssh/id_ed25519_sw -o IdentitiesOnly=yes

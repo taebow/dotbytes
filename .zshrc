@@ -44,3 +44,5 @@ export GPG_TTY=$(tty)
 if [ -f ~/.config/yadm/secrets.env ]; then source ~/.config/yadm/secrets.env; fi
 
 eval "$(direnv hook zsh)"
+
+export EDITOR=nvim

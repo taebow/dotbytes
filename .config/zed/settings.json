@@ -7,6 +7,37 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "agent_buffer_font_size": 11.0,
+  "agent_ui_font_size": 15.0,
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "fast": false
+      },
+      "type": "registry"
+    }
+  },
+  "terminal": {
+    "dock": "bottom",
+    "font_size": 13.0
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "project_panel": {
+    "dock": "left"
+  },
   "autosave": {
     "after_delay": {
       "milliseconds": 500
@@ -22,11 +53,28 @@
   "base_keymap": "JetBrains",
   "vim_mode": true,
   "icon_theme": "Zed (Default)",
-  "ui_font_size": 16,
-  "buffer_font_size": 15,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 13.0,
   "theme": {
     "mode": "dark",
     "light": "One Light",
-    "dark": "One Dark",
+    "dark": "Neon HUD",
   },
+  "git": {
+    "worktree_directory": "./worktrees"
+  },
+  // Lower rust-analyzer memory: index lazily instead of all crates at start,
+  // and keep fewer parsed files cached (default 128)
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "cachePriming": {
+          "enable": false
+        },
+        "lru": {
+          "capacity": 64
+        }
+      }
+    }
+  }
 }
