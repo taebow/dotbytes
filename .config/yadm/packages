@@ -1,0 +1,27 @@
+# Packages that these dotfiles need, on top of archseed. install-packages.sh installs every line that is not
+# a [group] header, a comment or blank.
+
+[sway]
+sway
+swaybg
+waybar
+fuzzel
+xorg-xwayland
+
+[sound]
+pipewire-pulse
+wireplumber
+wiremix
+pavucontrol
+
+[keys]
+swayosd
+brightnessctl
+
+[apps]
+kitty
+firefox
+
+[fonts]
+ttf-hack-nerd
+adwaita-fonts

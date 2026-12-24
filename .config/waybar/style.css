@@ -1,0 +1,62 @@
+/* Neon HUD palette, same as kitty and Zed */
+@define-color panel #1c1a2c;
+@define-color surface #36345a;
+@define-color text #c9d1e0;
+@define-color muted #6c7489;
+@define-color purple #a89bf0;
+@define-color cyan #7fd4e6;
+@define-color green #7fe0b8;
+@define-color yellow #e6c07a;
+@define-color red #f0879a;
+
+* {
+    font-family: "Adwaita Sans", "Hack Nerd Font";
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: @panel;
+    color: @text;
+}
+
+#workspaces button {
+    padding: 0 9px;
+    color: @muted;
+}
+
+#workspaces button.focused {
+    color: @text;
+    background: @surface;
+}
+
+#workspaces button.urgent { color: @red; }
+
+#window { padding: 0 12px; color: @muted; }
+
+#tray,
+#power-profiles-daemon,
+#network,
+#bluetooth,
+#wireplumber,
+#backlight,
+#battery { padding: 0 9px; }
+
+#power-profiles-daemon.performance { color: @yellow; }
+#power-profiles-daemon.power-saver { color: @green; }
+#network.disconnected,
+#wireplumber.muted,
+#bluetooth.off,
+#bluetooth.disabled { color: @muted; }
+#battery.charging { color: @green; }
+#battery.warning { color: @yellow; }
+#battery.critical { color: @red; }
+
+tooltip {
+    background: @panel;
+    border: 1px solid @purple;
+}
+
+tooltip label { color: @text; }

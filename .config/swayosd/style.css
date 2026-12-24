@@ -1,0 +1,27 @@
+/* Neon HUD palette, same as kitty and Zed */
+window#osd {
+    border-radius: 8px;
+    border: 2px solid #a89bf0;
+    background: #1c1a2c;
+}
+
+window#osd #container { margin: 14px; }
+
+window#osd image,
+window#osd label { color: #c9d1e0; }
+
+window#osd progressbar { min-height: 6px; background: transparent; }
+
+window#osd trough {
+    min-height: 6px;
+    border-radius: 3px;
+    border: none;
+    background: #36345a;
+}
+
+window#osd progress {
+    min-height: 6px;
+    border-radius: 3px;
+    border: none;
+    background: #a89bf0;
+}

@@ -1,6 +1,8 @@
 #!/bin/bash
 yadm alt
 
+"$HOME/.local/bin/install-packages.sh"
+
 "$HOME/.local/bin/restore-secret.sh"
 
 
