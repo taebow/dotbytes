@@ -1,6 +1,8 @@
 #!/bin/bash
 yadm alt
 
+"$HOME/.local/bin/restore-secret.sh"
+
 
 # Restore GNOME settings
 if [ -f "$HOME/.config/dconf/gnome-settings.ini" ]; then
