@@ -25,3 +25,14 @@ firefox
 [fonts]
 ttf-hack-nerd
 adwaita-fonts
+
+[lock]
+swaylock
+swayidle
+
+[night-light]
+gammastep
+python-gobject
+python-pyxdg
+gtk3
+libappindicator

@@ -92,3 +92,8 @@ for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set 900
 # Keyboard backlight
 bindsym --locked XF86KbdBrightnessUp exec brightnessctl -d '*::kbd_backlight' set +1
 bindsym --locked XF86KbdBrightnessDown exec brightnessctl -d '*::kbd_backlight' set 1-
+
+# Lock screen, idle and night light
+exec swayidle -w
+exec gammastep-indicator
+bindsym $mod+l exec swaylock -f

@@ -1,0 +1,31 @@
+# Neon HUD palette, same as kitty and Zed
+color=1c1a2c
+font=Adwaita Sans
+font-size=22
+indicator-idle-visible
+indicator-caps-lock
+indicator-radius=90
+indicator-thickness=8
+ignore-empty-password
+show-failed-attempts
+
+ring-color=34324a
+inside-color=232136
+text-color=c9d1e0
+key-hl-color=a89bf0
+bs-hl-color=f0879a
+separator-color=00000000
+line-uses-inside
+
+ring-ver-color=7fd4e6
+inside-ver-color=232136
+text-ver-color=7fd4e6
+ring-wrong-color=f0879a
+inside-wrong-color=232136
+text-wrong-color=f0879a
+ring-clear-color=e6c07a
+inside-clear-color=232136
+text-clear-color=e6c07a
+ring-caps-lock-color=e6c07a
+inside-caps-lock-color=232136
+text-caps-lock-color=e6c07a
