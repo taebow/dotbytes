@@ -1,10 +1,9 @@
 /* Neon HUD palette, same as kitty and Zed */
 @define-color panel #1c1a2c;
-@define-color surface #36345a;
+@define-color block #2a2842;
 @define-color text #c9d1e0;
 @define-color muted #6c7489;
 @define-color purple #a89bf0;
-@define-color cyan #7fd4e6;
 @define-color green #7fe0b8;
 @define-color yellow #e6c07a;
 @define-color red #f0879a;
@@ -15,6 +14,8 @@
     min-height: 0;
     border: none;
     border-radius: 0;
+    transition: none;
+    animation: none;
 }
 
 window#waybar {
@@ -22,27 +23,51 @@ window#waybar {
     color: @text;
 }
 
+#workspaces,
+#clock,
+#status,
+#power {
+    margin: 5px 4px;
+    background: @block;
+    border-radius: 9px;
+}
+
 #workspaces button {
-    padding: 0 9px;
+    padding: 0 10px;
+    border-radius: 9px;
     color: @muted;
 }
 
-#workspaces button.focused {
+#workspaces button:hover {
+    background: @block;
+    box-shadow: none;
+    text-shadow: none;
     color: @text;
-    background: @surface;
+}
+
+#workspaces button.focused {
+    background: @purple;
+    color: @panel;
+    font-weight: bold;
 }
 
 #workspaces button.urgent { color: @red; }
 
-#window { padding: 0 12px; color: @muted; }
+#window { padding: 0 8px; color: @muted; }
 
-#tray,
-#power-profiles-daemon,
+#clock { padding: 0 16px; }
+
+#tray { padding: 0 8px; }
+
+#status,
+#power { padding: 0 6px; }
+
 #network,
 #bluetooth,
 #wireplumber,
 #backlight,
-#battery { padding: 0 9px; }
+#power-profiles-daemon,
+#battery { padding: 0 8px; }
 
 #power-profiles-daemon.performance { color: @yellow; }
 #power-profiles-daemon.power-saver { color: @green; }
@@ -50,13 +75,13 @@ window#waybar {
 #wireplumber.muted,
 #bluetooth.off,
 #bluetooth.disabled { color: @muted; }
-#battery.charging { color: @green; }
 #battery.warning { color: @yellow; }
 #battery.critical { color: @red; }
 
 tooltip {
     background: @panel;
     border: 1px solid @purple;
+    border-radius: 9px;
 }
 
 tooltip label { color: @text; }

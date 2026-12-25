@@ -1,15 +1,24 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 28,
+    "height": 36,
     "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
     "modules-center": ["clock"],
-    "modules-right": ["tray", "power-profiles-daemon", "network", "bluetooth", "wireplumber", "backlight", "battery"],
+    "modules-right": ["tray", "group/status", "group/power"],
+
+    "group/status": {
+        "orientation": "inherit",
+        "modules": ["network", "bluetooth", "wireplumber", "backlight"]
+    },
+    "group/power": {
+        "orientation": "inherit",
+        "modules": ["power-profiles-daemon", "battery"]
+    },
 
     "sway/workspaces": { "disable-scroll": true },
     "sway/window": { "max-length": 60 },
     "clock": {
-        "format": "{:%a %d %b  %H:%M}",
+        "format": "{:%a %d %b  <b>%H:%M</b>}",
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": { "format": { "today": "<span color='#a89bf0'><b>{}</b></span>" } }
     },
@@ -20,29 +29,31 @@
         "format-icons": { "performance": "󰓅", "balanced": "󰾅", "power-saver": "󰾆" }
     },
     "network": {
-        "format-wifi": "󰖩  {essid}",
-        "format-ethernet": "󰈀",
+        "format-wifi": "<span color='#7fd4e6'>󰖩</span>  {essid}",
+        "format-ethernet": "<span color='#7fd4e6'>󰈀</span>",
         "format-disconnected": "󰖪",
         "tooltip-format": "{ifname}: {ipaddr}"
     },
     "bluetooth": {
-        "format": "󰂯",
-        "format-connected": "󰂱  {device_alias}",
+        "format": "<span color='#7fd4e6'>󰂯</span>",
+        "format-connected": "<span color='#7fd4e6'>󰂱</span>  {device_alias}",
         "format-disabled": "󰂲",
         "format-off": "󰂲"
     },
     "wireplumber": {
-        "format": "{icon} {volume}%",
+        "format": "<span color='#a89bf0'>{icon}</span>  {volume}%",
         "format-muted": "󰝟",
         "format-icons": ["󰕿", "󰖀", "󰕾"],
         "on-click": "pavucontrol",
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
-    "backlight": { "format": "󰃠  {percent}%" },
+    "backlight": { "format": "<span color='#e6c07a'>󰃠</span>  {percent}%" },
     "battery": {
         "states": { "warning": 25, "critical": 10 },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
+        "format": "<span color='#7fe0b8'>{icon}</span>  {capacity}%",
+        "format-warning": "{icon}  {capacity}%",
+        "format-critical": "{icon}  {capacity}%",
+        "format-charging": "<span color='#7fe0b8'>󰂄</span>  {capacity}%",
         "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
     }
 }
