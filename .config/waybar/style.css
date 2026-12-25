@@ -26,7 +26,8 @@ window#waybar {
 #workspaces,
 #clock,
 #status,
-#power {
+#power,
+#custom-notification {
     margin: 5px 4px;
     background: @block;
     border-radius: 9px;
@@ -69,6 +70,9 @@ window#waybar {
 #backlight,
 #power-profiles-daemon,
 #battery { padding: 0 8px; }
+
+#custom-notification { padding: 0 12px; }
+#custom-notification.notification { color: @purple; }
 
 #power-profiles-daemon.performance { color: @yellow; }
 #power-profiles-daemon.power-saver { color: @green; }

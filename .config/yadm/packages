@@ -7,6 +7,12 @@ xwayland-satellite
 swaybg
 waybar
 fuzzel
+swaync
+
+[portals]
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+gnome-keyring
 
 [sound]
 pipewire-pulse

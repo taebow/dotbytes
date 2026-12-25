@@ -4,7 +4,7 @@
     "height": 36,
     "modules-left": ["niri/workspaces", "niri/window"],
     "modules-center": ["clock"],
-    "modules-right": ["tray", "group/status", "group/power"],
+    "modules-right": ["tray", "group/status", "group/power", "custom/notification"],
 
     "group/status": {
         "orientation": "inherit",
@@ -15,6 +15,26 @@
         "modules": ["power-profiles-daemon", "battery"]
     },
 
+    // Left click opens the panel, right click switches "do not disturb"
+    "custom/notification": {
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂜",
+            "dnd-notification": "󰂠",
+            "dnd-none": "󰪓",
+            "inhibited-notification": "󰂛",
+            "inhibited-none": "󰪑",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰪑"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
     "niri/window": { "format": "{title}", "max-length": 60 },
     "clock": {
         "format": "{:%a %d %b  <b>%H:%M</b>}",

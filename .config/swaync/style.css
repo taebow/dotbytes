@@ -1,0 +1,23 @@
+/* Neon HUD palette, same as kitty and Zed. swaync loads its own style first; these variables replace its colours. */
+:root {
+    --cc-bg: #1c1a2c;
+    --noti-border-color: #34324a;
+    --noti-bg: 35, 33, 54;
+    --noti-bg-alpha: 1;
+    --noti-bg-darker: #1c1a2c;
+    --noti-bg-hover: #2a2842;
+    --noti-bg-focus: #2a2842;
+    --noti-close-bg: #36345a;
+    --noti-close-bg-hover: #a89bf0;
+    --text-color: #c9d1e0;
+    --text-color-disabled: #6c7489;
+    --bg-selected: #a89bf0;
+    --border-radius: 9px;
+    --notification-icon-size: 40px;
+    --font-size-body: 14px;
+    --font-size-summary: 14px;
+}
+
+.control-center { border: 1px solid #a89bf0; }
+
+.notification-row .notification-background .notification.critical { border-color: #f0879a; }

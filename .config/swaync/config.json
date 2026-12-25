@@ -1,0 +1,11 @@
+{
+    "$schema": "/etc/xdg/swaync/configSchema.json",
+    "timeout": 6,
+    "timeout-low": 4,
+    "notification-window-width": 380,
+    "control-center-width": 420,
+    "control-center-margin-top": 8,
+    "control-center-margin-bottom": 8,
+    "control-center-margin-right": 8,
+    "widgets": ["title", "dnd", "notifications"]
+}
