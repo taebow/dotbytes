@@ -1,0 +1,51 @@
+# LOGIN_USER is replaced by install-login-screen.sh
+[session]
+default = "Niri"
+
+[user]
+default = "LOGIN_USER"
+
+[appearance]
+scheme = "Synced"
+theme_mode = "dark"
+hide_logo = true
+scheme_selector_position = "hidden"
+font_family = "Adwaita Sans"
+
+[appearance.palette]
+primary = "#a89bf0"
+on_primary = "#1c1a2c"
+secondary = "#7fd4e6"
+on_secondary = "#1c1a2c"
+tertiary = "#7fe0b8"
+on_tertiary = "#1c1a2c"
+error = "#f0879a"
+on_error = "#1c1a2c"
+surface = "#1c1a2c"
+on_surface = "#c9d1e0"
+surface_variant = "#2a2842"
+on_surface_variant = "#9aa3b8"
+outline = "#34324a"
+shadow = "#1c1a2c"
+hover = "#36345a"
+on_hover = "#c9d1e0"
+
+[appearance.wallpaper]
+path = "/var/lib/noctalia-greeter/wallpaper.jpg"
+fill_mode = "crop"
+blur = 0.4
+tint = 0.3
+
+[clock]
+date_format = "%A %d %B"
+
+[idle]
+timeout = 300
+
+[cursor]
+theme = "Adwaita"
+size = 24
+
+[keyboard]
+layout = "us"
+variant = "dvorak-alt-intl"

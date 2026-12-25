@@ -3,6 +3,8 @@ yadm alt
 
 "$HOME/.local/bin/install-packages.sh"
 
+"$HOME/.local/bin/install-login-screen.sh"
+
 "$HOME/.local/bin/restore-secret.sh"
 
 

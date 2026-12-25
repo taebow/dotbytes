@@ -9,6 +9,9 @@ waybar
 fuzzel
 swaync
 
+[shell]
+noctalia
+
 [portals]
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
@@ -44,6 +47,10 @@ batsignal
 
 [admin-password]
 mate-polkit
+
+[login-screen]
+greetd
+noctalia-greeter
 
 [theme]
 adw-gtk-theme

@@ -1,0 +1,111 @@
+# Noctalia: bar, launcher, notifications, lock screen, wallpaper, night light and on-screen display.
+# Check: noctalia config validate. The settings window writes to ~/.local/state/noctalia/settings.toml, which wins.
+
+[shell]
+font_family = "Adwaita Sans"
+date_format = "%A %d %B"
+offline_mode = true         # no web requests
+polkit_agent = true         # admin password window
+clipboard_enabled = false   # no clipboard history
+corner_radius_scale = 0.75
+
+[shell.animation]
+enabled = false
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "NeonHUD"
+
+[wallpaper]
+transition = []
+
+[wallpaper.default]
+path = "~/.local/share/backgrounds/2026-12-04-10-17-28-fluid-art-blue-3840x2160-28552.jpg"
+
+[lockscreen]
+transition = []
+
+[idle]
+behavior_order = ["lock", "screen-off"]
+
+[idle.behavior.lock]
+timeout = 300
+action = "lock"
+
+[idle.behavior.screen-off]
+timeout = 330
+action = "screen_off"
+
+# Each change of temperature takes one hour, half before and half after these times
+[location]
+custom_schedule = true
+sunset = "18:45"
+sunrise = "06:15"
+
+[nightlight]
+enabled = true
+temperature_day = 6500
+temperature_night = 1700
+
+[battery]
+warning_threshold = 25
+
+[bar]
+order = ["main"]
+
+[bar.main]
+position = "top"
+thickness = 36
+margin_ends = 0
+margin_edge = 0
+radius = 0
+concave_edge_corners = false
+shadow = false
+padding = 8
+widget_spacing = 8
+capsule = true
+capsule_fill = "surface_container"
+capsule_radius = 9.0
+start = ["workspaces", "active_window"]
+center = ["clock"]
+end = ["tray", "group:status", "group:power", "notifications", "control-center"]
+
+[[bar.main.capsule_group]]
+id = "status"
+members = ["network", "bluetooth", "volume", "brightness"]
+fill = "surface_container"
+radius = 9.0
+widget_spacing = 12
+
+[[bar.main.capsule_group]]
+id = "power"
+members = ["nightlight", "power_profile", "battery"]
+fill = "surface_container"
+radius = 9.0
+widget_spacing = 12
+
+[widget.active_window]
+max_length = 420
+
+[widget.clock]
+format = "{:%a %d %b  %H:%M}"
+
+[widget.bluetooth]
+show_label = true
+
+# No plugins: without this, their catalogues are downloaded with git at startup
+[plugins]
+auto_update = "none"
+
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled = false
+
+[[plugins.source]]
+name = "community"
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled = false

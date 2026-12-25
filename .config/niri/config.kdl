@@ -73,40 +73,40 @@ overview {
 }
 
 window-rule {
-    match app-id="^mixer$"
-    match app-id="^bluetooth$"
     match app-id="^org.pulseaudio.pavucontrol$"
     open-floating true
     default-column-width { fixed 900; }
     default-window-height { fixed 600; }
 }
 
-// Admin password window
+// Settings window of Noctalia
 window-rule {
-    match app-id="^polkit-mate-authentication-agent-1$"
+    match app-id="^dev.noctalia.Noctalia$"
     open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 860; }
 }
 
-spawn-at-startup "waybar"
-spawn-at-startup "swaync"
-spawn-sh-at-startup "swaybg -m fill -c 1c1a2c -i ~/.local/share/backgrounds/2026-12-04-10-17-28-fluid-art-blue-3840x2160-28552.jpg"
-spawn-at-startup "swayidle" "-w"
-spawn-at-startup "gammastep-indicator"
-spawn-at-startup "swayosd-server"
-spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
-// Warn about the battery at the same levels as the bar
-spawn-at-startup "batsignal" "-w" "25" "-c" "10"
+// Bar, launcher, notifications, wallpaper, lock screen, night light and admin password window
+spawn-at-startup "noctalia"
 // USB drives are mounted only while Thunar runs in the background
 spawn-at-startup "thunar" "--daemon"
+
+debug {
+    // Lets a click on a notification bring its window to the front
+    honor-xdg-activation-with-invalid-serial
+}
 
 binds {
     Mod+T { spawn "kitty"; }
     Mod+B { spawn "firefox"; }
-    Mod+D { spawn "fuzzel"; }
+    Mod+D { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+E { spawn "thunar"; }
-    // Notification panel
-    Mod+N { spawn "swaync-client" "-t" "-sw"; }
-    Mod+L { spawn "swaylock" "-f"; }
+    // Panels: notifications, sound, everything
+    Mod+N { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
+    Mod+A { spawn "noctalia" "msg" "panel-toggle" "control-center" "audio"; }
+    Mod+S { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+    Mod+L { spawn "noctalia" "msg" "session" "lock"; }
     Mod+Shift+E { quit; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 
@@ -157,18 +157,17 @@ binds {
     Alt+Print { screenshot-window; }
 
     // Sound and brightness
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower"; }
-    XF86AudioMute allow-when-locked=true { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
-    XF86AudioMicMute allow-when-locked=true { spawn "swayosd-client" "--input-volume" "mute-toggle"; }
-    XF86AudioPlay allow-when-locked=true { spawn "swayosd-client" "--playerctl" "play-pause"; }
-    XF86AudioNext allow-when-locked=true { spawn "swayosd-client" "--playerctl" "next"; }
-    XF86AudioPrev allow-when-locked=true { spawn "swayosd-client" "--playerctl" "prev"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn "swayosd-client" "--brightness" "raise"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "lower"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
+    XF86AudioMute allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
+    XF86AudioPlay allow-when-locked=true { spawn "noctalia" "msg" "media" "toggle"; }
+    XF86AudioNext allow-when-locked=true { spawn "noctalia" "msg" "media" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "noctalia" "msg" "media" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
     XF86KbdBrightnessUp allow-when-locked=true { spawn "brightnessctl" "-d" "*::kbd_backlight" "set" "+1"; }
     XF86KbdBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-d" "*::kbd_backlight" "set" "1-"; }
-    Mod+A { spawn "kitty" "--class" "mixer" "wiremix"; }
 }
 
 window-rule {
