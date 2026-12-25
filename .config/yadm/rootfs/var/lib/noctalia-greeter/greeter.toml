@@ -39,6 +39,10 @@ tint = 0.3
 [clock]
 date_format = "%A %d %B"
 
+# Without this, the greeter enlarges itself from the size of the screen (1.68 on a 14 inch 1920x1200)
+[output]
+scale = 1.0
+
 [idle]
 timeout = 300
 

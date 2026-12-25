@@ -9,6 +9,10 @@ polkit_agent = true         # admin password window
 clipboard_enabled = false   # no clipboard history
 corner_radius_scale = 0.75
 
+[shell.panel]
+control_center_position = "top_right"
+session_position = "top_right"
+
 [shell.animation]
 enabled = false
 
@@ -25,6 +29,27 @@ path = "~/.local/share/backgrounds/2026-12-04-10-17-28-fluid-art-blue-3840x2160-
 
 [lockscreen]
 transition = []
+
+# Only a password field, in the middle of the screen; errors and Caps Lock still show above it
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+type = "login_box"
+output = "eDP-1"
+cx = 960.0
+cy = 600.0
+placement_width = 1920.0
+placement_height = 1200.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+layout = "compact"
+show_session_buttons = false
+show_media = false
+show_weather = false
+show_login_button = false
+show_password_reveal = false
+show_keyboard_layout = false
+show_unlock_hint = false
+center_password_text = true
+background_radius = 9.0
 
 [idle]
 behavior_order = ["lock", "screen-off"]
@@ -67,9 +92,16 @@ widget_spacing = 8
 capsule = true
 capsule_fill = "surface_container"
 capsule_radius = 9.0
-start = ["workspaces", "active_window"]
-center = ["clock"]
-end = ["tray", "group:status", "group:power", "notifications", "control-center"]
+start = ["clock", "workspaces", "active_window"]
+center = []
+end = ["tray", "group:system", "group:status", "group:power", "notifications", "control-center"]
+
+[[bar.main.capsule_group]]
+id = "system"
+members = ["cpu", "ram", "swap", "disk", "download", "upload"]
+fill = "surface_container"
+radius = 9.0
+widget_spacing = 12
 
 [[bar.main.capsule_group]]
 id = "status"
@@ -84,6 +116,47 @@ members = ["nightlight", "power_profile", "battery"]
 fill = "surface_container"
 radius = 9.0
 widget_spacing = 12
+
+# The fixed widths keep the bar still while the numbers change
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "none"
+label_min_width = 34
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+visualization = "none"
+label_min_width = 34
+
+[widget.swap]
+type = "sysmon"
+stat = "swap_pct"
+glyph = "arrows-exchange"
+visualization = "none"
+label_min_width = 34
+
+[widget.disk]
+type = "sysmon"
+stat = "disk_used_pct"
+path = "/"
+visualization = "none"
+label_min_width = 34
+
+[widget.download]
+type = "sysmon"
+stat = "net_rx"
+visualization = "none"
+network_speed_compact = true
+label_min_width = 40
+
+[widget.upload]
+type = "sysmon"
+stat = "net_tx"
+visualization = "none"
+network_speed_compact = true
+label_min_width = 40
 
 [widget.active_window]
 max_length = 420
