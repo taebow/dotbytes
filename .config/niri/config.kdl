@@ -32,7 +32,7 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 
 // Neon HUD palette, same as kitty and Zed
 layout {
-    gaps 0
+    gaps 2
     background-color "#1c1a2c"
     // Windows open on half the screen, side by side in a row; Super+M switches between half and whole
     default-column-width { proportion 0.5; }
@@ -43,8 +43,8 @@ layout {
     focus-ring { off; }
     border {
         width 2
-        active-color "#a89bf0"
-        inactive-color "#34324a"
+        active-color "#8a86ad"
+        inactive-color "#2a2842"
         urgent-color "#f0879a"
     }
     tab-indicator {
@@ -70,6 +70,12 @@ recent-windows {
 overview {
     zoom 0.25
     backdrop-color "#1c1a2c"
+}
+
+// Slightly rounded corners on every window
+window-rule {
+    geometry-corner-radius 4
+    clip-to-geometry true
 }
 
 window-rule {

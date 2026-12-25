@@ -9,7 +9,10 @@ polkit_agent = true         # admin password window
 clipboard_enabled = false   # no clipboard history
 corner_radius_scale = 0.75
 
+# Floating: a panel attached to the bar would be as transparent as the bar
 [shell.panel]
+control_center_placement = "floating"
+session_placement = "floating"
 control_center_position = "top_right"
 session_position = "top_right"
 
@@ -89,9 +92,12 @@ concave_edge_corners = false
 shadow = false
 padding = 8
 widget_spacing = 8
+background_opacity = 0.0
+compositor_blur = false
 capsule = true
 capsule_fill = "surface_container"
-capsule_radius = 9.0
+capsule_radius = 4.0
+capsule_opacity = 0.85
 start = ["clock", "workspaces", "active_window"]
 center = []
 end = ["tray", "group:system", "group:status", "group:power", "notifications", "control-center"]
@@ -100,21 +106,24 @@ end = ["tray", "group:system", "group:status", "group:power", "notifications", "
 id = "system"
 members = ["cpu", "ram", "swap", "disk", "download", "upload"]
 fill = "surface_container"
-radius = 9.0
+opacity = 0.85
+radius = 4.0
 widget_spacing = 12
 
 [[bar.main.capsule_group]]
 id = "status"
 members = ["network", "bluetooth", "volume", "brightness"]
 fill = "surface_container"
-radius = 9.0
+opacity = 0.85
+radius = 4.0
 widget_spacing = 12
 
 [[bar.main.capsule_group]]
 id = "power"
 members = ["nightlight", "power_profile", "battery"]
 fill = "surface_container"
-radius = 9.0
+opacity = 0.85
+radius = 4.0
 widget_spacing = 12
 
 # One colour for each kind of thing: blue processor, pink memory, green disk and power, cyan network,
