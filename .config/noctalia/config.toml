@@ -117,21 +117,26 @@ fill = "surface_container"
 radius = 9.0
 widget_spacing = 12
 
+# One colour for each kind of thing: blue processor, pink memory, green disk and power, cyan network,
+# purple sound and notifications, yellow light. primary, secondary and tertiary come from the palette.
 # The fixed widths keep the bar still while the numbers change
 [widget.cpu]
 type = "sysmon"
+color = "#8aa8f0"
 stat = "cpu_usage"
 visualization = "none"
 label_min_width = 34
 
 [widget.ram]
 type = "sysmon"
+color = "#e08ccf"
 stat = "ram_pct"
 visualization = "none"
 label_min_width = 34
 
 [widget.swap]
 type = "sysmon"
+color = "#e08ccf"
 stat = "swap_pct"
 glyph = "arrows-exchange"
 visualization = "none"
@@ -139,6 +144,7 @@ label_min_width = 34
 
 [widget.disk]
 type = "sysmon"
+color = "tertiary"
 stat = "disk_used_pct"
 path = "/"
 visualization = "none"
@@ -146,6 +152,7 @@ label_min_width = 34
 
 [widget.download]
 type = "sysmon"
+color = "secondary"
 stat = "net_rx"
 visualization = "none"
 network_speed_compact = true
@@ -153,6 +160,7 @@ label_min_width = 40
 
 [widget.upload]
 type = "sysmon"
+color = "secondary"
 stat = "net_tx"
 visualization = "none"
 network_speed_compact = true
@@ -164,8 +172,33 @@ max_length = 420
 [widget.clock]
 format = "{:%a %d %b  %H:%M}"
 
+[widget.network]
+color = "secondary"
+
 [widget.bluetooth]
 show_label = true
+color = "secondary"
+
+[widget.volume]
+color = "primary"
+
+[widget.brightness]
+color = "#e6c07a"
+
+[widget.nightlight]
+color = "#e6c07a"
+
+[widget.power_profile]
+color = "tertiary"
+
+[widget.battery]
+color = "tertiary"
+
+[widget.notifications]
+color = "primary"
+
+[widget.control-center]
+color = "primary"
 
 # No plugins: without this, their catalogues are downloaded with git at startup
 [plugins]
