@@ -1,0 +1,37 @@
+/* Neon HUD palette, same as niri, Waybar, kitty and Zed */
+@define-color accent_bg_color #a89bf0;
+@define-color accent_fg_color #1c1a2c;
+@define-color accent_color #a89bf0;
+@define-color destructive_bg_color #f0879a;
+@define-color destructive_fg_color #1c1a2c;
+@define-color destructive_color #f0879a;
+@define-color success_bg_color #7fe0b8;
+@define-color success_fg_color #1c1a2c;
+@define-color success_color #7fe0b8;
+@define-color warning_bg_color #e6c07a;
+@define-color warning_fg_color #1c1a2c;
+@define-color warning_color #e6c07a;
+@define-color error_bg_color #f0879a;
+@define-color error_fg_color #1c1a2c;
+@define-color error_color #f0879a;
+@define-color window_bg_color #1c1a2c;
+@define-color window_fg_color #c9d1e0;
+@define-color view_bg_color #232136;
+@define-color view_fg_color #c9d1e0;
+@define-color headerbar_bg_color #1c1a2c;
+@define-color headerbar_fg_color #c9d1e0;
+@define-color headerbar_border_color #34324a;
+@define-color headerbar_backdrop_color #1c1a2c;
+@define-color sidebar_bg_color #1c1a2c;
+@define-color sidebar_fg_color #c9d1e0;
+@define-color sidebar_backdrop_color #1c1a2c;
+@define-color sidebar_border_color #34324a;
+@define-color card_bg_color #2a2842;
+@define-color card_fg_color #c9d1e0;
+@define-color dialog_bg_color #2a2842;
+@define-color dialog_fg_color #c9d1e0;
+@define-color popover_bg_color #2a2842;
+@define-color popover_fg_color #c9d1e0;
+
+menubar { background-color: @window_bg_color; }
+button.suggested-action, button.suggested-action label { color: @accent_fg_color; }

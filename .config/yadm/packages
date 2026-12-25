@@ -28,6 +28,26 @@ brightnessctl
 kitty
 firefox
 
+[clipboard]
+wl-clipboard
+
+[files]
+thunar
+thunar-volman
+gvfs
+
+[bluetooth]
+bluetui
+
+[battery]
+batsignal
+
+[admin-password]
+mate-polkit
+
+[theme]
+adw-gtk-theme
+
 [fonts]
 ttf-hack-nerd
 adwaita-fonts

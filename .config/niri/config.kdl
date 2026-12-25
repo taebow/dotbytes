@@ -74,10 +74,17 @@ overview {
 
 window-rule {
     match app-id="^mixer$"
+    match app-id="^bluetooth$"
     match app-id="^org.pulseaudio.pavucontrol$"
     open-floating true
     default-column-width { fixed 900; }
     default-window-height { fixed 600; }
+}
+
+// Admin password window
+window-rule {
+    match app-id="^polkit-mate-authentication-agent-1$"
+    open-floating true
 }
 
 spawn-at-startup "waybar"
@@ -86,11 +93,17 @@ spawn-sh-at-startup "swaybg -m fill -c 1c1a2c -i ~/.local/share/backgrounds/2026
 spawn-at-startup "swayidle" "-w"
 spawn-at-startup "gammastep-indicator"
 spawn-at-startup "swayosd-server"
+spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
+// Warn about the battery at the same levels as the bar
+spawn-at-startup "batsignal" "-w" "25" "-c" "10"
+// USB drives are mounted only while Thunar runs in the background
+spawn-at-startup "thunar" "--daemon"
 
 binds {
     Mod+T { spawn "kitty"; }
     Mod+B { spawn "firefox"; }
     Mod+D { spawn "fuzzel"; }
+    Mod+E { spawn "thunar"; }
     // Notification panel
     Mod+N { spawn "swaync-client" "-t" "-sw"; }
     Mod+L { spawn "swaylock" "-f"; }

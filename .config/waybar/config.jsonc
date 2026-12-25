@@ -57,7 +57,8 @@
         "format": "<span color='#7fd4e6'>󰂯</span>",
         "format-connected": "<span color='#7fd4e6'>󰂱</span>  {device_alias}",
         "format-disabled": "󰂲",
-        "format-off": "󰂲"
+        "format-off": "󰂲",
+        "on-click": "kitty --class bluetooth bluetui"
     },
     "wireplumber": {
         "format": "<span color='#a89bf0'>{icon}</span>  {volume}%",
