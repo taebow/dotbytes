@@ -10,8 +10,12 @@ input {
     touchpad {
         tap
         natural-scroll
+        // Ignore the touchpad while typing
+        dwt
         accel-speed 0.32
     }
+    // The mouse focuses a window without scrolling the row
+    focus-follows-mouse max-scroll-amount="0%"
 }
 
 output "eDP-1" {
