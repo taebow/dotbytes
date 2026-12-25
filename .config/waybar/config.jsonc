@@ -2,7 +2,7 @@
     "layer": "top",
     "position": "top",
     "height": 36,
-    "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+    "modules-left": ["niri/workspaces", "niri/window"],
     "modules-center": ["clock"],
     "modules-right": ["tray", "group/status", "group/power"],
 
@@ -15,8 +15,7 @@
         "modules": ["power-profiles-daemon", "battery"]
     },
 
-    "sway/workspaces": { "disable-scroll": true },
-    "sway/window": { "max-length": 60 },
+    "niri/window": { "format": "{title}", "max-length": 60 },
     "clock": {
         "format": "{:%a %d %b  <b>%H:%M</b>}",
         "tooltip-format": "<tt>{calendar}</tt>",
