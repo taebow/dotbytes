@@ -97,3 +97,14 @@ bindsym --locked XF86KbdBrightnessDown exec brightnessctl -d '*::kbd_backlight' 
 exec swayidle -w
 exec gammastep-indicator
 bindsym $mod+l exec swaylock -f
+
+# Where the next window opens
+bindsym $mod+v splitv
+bindsym $mod+h splith
+bindsym $mod+e layout toggle split
+
+# Resize windows
+bindsym $mod+Ctrl+Right resize grow width 5 ppt
+bindsym $mod+Ctrl+Left resize shrink width 5 ppt
+bindsym $mod+Ctrl+Down resize grow height 5 ppt
+bindsym $mod+Ctrl+Up resize shrink height 5 ppt
