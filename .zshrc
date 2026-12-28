@@ -37,7 +37,10 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 eval "$(starship init zsh)"
-eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
+# Without a default version, fnm asks to install one at every cd; pacman's node is used instead
+if [[ -e ~/.local/share/fnm/aliases/default ]]; then
+    eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
+fi
 
 alias yay="yay --noconfirm"
 export GPG_TTY=$(tty)
