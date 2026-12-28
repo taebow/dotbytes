@@ -1,13 +1,28 @@
 #!/bin/bash
 # Installs the login screen settings and makes greetd the login program from the next boot.
 set -euo pipefail
+# The first login uses bash, which does not have this folder in its path
+export PATH="$HOME/.local/bin:$PATH"
 
 rootfs="$HOME/.config/yadm/rootfs"
 wallpaper="$HOME/.local/share/backgrounds/wallhaven-3qgj2d.png"
 greeter_state="/var/lib/noctalia-greeter"
 
-for file in etc/greetd/config.toml etc/pam.d/greetd usr/local/share/wayland-sessions/niri.desktop; do
-    sudo install -D -m 644 "$rootfs/$file" "/$file"
+files=(
+    etc/greetd/config.toml
+    etc/greetd/kitty.conf
+    etc/greetd/niri.kdl
+    etc/greetd/tuigreet.toml
+    etc/pam.d/greetd
+    usr/local/share/wayland-sessions/niri.desktop
+)
+
+# First, so that a failed build leaves the login screen as it is
+background="$(build-login-background.sh)"
+sudo install -D -m 755 "$background" /usr/local/bin/login-background
+
+for file in "${files[@]}"; do
+    sed "s/LOGIN_USER/$USER/" "$rootfs/$file" | sudo install -D -m 644 /dev/stdin "/$file"
 done
 
 # The login screen opens on the password of the user who runs this script

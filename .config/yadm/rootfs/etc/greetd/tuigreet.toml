@@ -1,0 +1,26 @@
+# LOGIN_USER is replaced by install-login-screen.sh
+[display]
+show_time = true
+
+[layout]
+width = 60
+container_padding = 2
+
+# The keys still work: F2 command, F3 session, F12 power
+[layout.widgets]
+status_position = "hidden"
+
+# Both are needed to open on the password
+[remember]
+default_user = "LOGIN_USER"
+username = true
+
+[secret]
+mode = "characters"
+characters = "*"
+
+[session]
+sessions_dirs = ["/usr/local/share/wayland-sessions"]
+
+[background]
+kind = "none"

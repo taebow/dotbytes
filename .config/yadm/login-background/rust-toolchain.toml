@@ -1,0 +1,4 @@
+# rustup installs this version by itself, so a new laptop needs no "rustup default" before the bootstrap
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"

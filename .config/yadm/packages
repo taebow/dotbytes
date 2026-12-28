@@ -15,6 +15,7 @@ swayidle
 
 [login-screen]
 greetd
+greetd-tuigreet
 noctalia-greeter
 
 [portals]

@@ -85,6 +85,12 @@ window-rule {
     default-window-height { fixed 600; }
 }
 
+// Preview of the login screen (preview-login-screen.sh): niri in a window, as large as the real one
+window-rule {
+    match app-id="^niri$"
+    open-fullscreen true
+}
+
 // Settings window of Noctalia
 window-rule {
     match app-id="^dev.noctalia.Noctalia$"

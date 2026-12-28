@@ -1,0 +1,55 @@
+// Login screen: tuigreet in a small window, and the animated background behind it.
+// No key bindings on purpose: nobody can start a program from here.
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            variant "dvorak-alt-intl"
+        }
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+}
+
+output "eDP-1" {
+    scale 1.0
+}
+
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 24
+}
+
+prefer-no-csd
+hotkey-overlay { skip-at-startup; }
+animations { off; }
+
+layout {
+    background-color "#1c1a2c"
+    focus-ring { off; }
+    border { off; }
+}
+
+window-rule {
+    match app-id="^login$"
+    open-floating true
+    open-maximized-to-edges false
+    default-column-width { fixed 760; }
+    default-window-height { fixed 340; }
+    geometry-corner-radius 4
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+environment {
+    // The login screen runs as the user greeter, who has no home folder
+    XDG_CACHE_HOME "/var/cache/tuigreet"
+}
+
+// "script" copies what tuigreet prints to a file. The background counts the stars of the password there, to make
+// a wave for each key, so it never receives the keys. tuigreet exits after the login, then niri must exit too.
+spawn-sh-at-startup "kitten panel --edge=background --config=/etc/greetd/kitty.conf -o font_size=10 /usr/local/bin/login-background $XDG_RUNTIME_DIR/login-output.log"
+spawn-sh-at-startup "kitty --class login --config /etc/greetd/kitty.conf -o background_opacity=0.9 script --quiet --flush --append --log-out $XDG_RUNTIME_DIR/login-output.log --command 'tuigreet --config /etc/greetd/tuigreet.toml'; niri msg action quit --skip-confirmation"
+spawn-at-startup "swayidle" "-C" "/dev/null" "timeout" "300" "niri msg action power-off-monitors"

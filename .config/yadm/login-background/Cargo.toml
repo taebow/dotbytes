@@ -1,0 +1,15 @@
+[package]
+name = "login-background"
+version = "0.1.0"
+edition = "2024"
+description = "Swarm of characters on a water surface, drawn behind the login box"
+publish = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[lints.clippy]
+all = "warn"
