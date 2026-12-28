@@ -1,0 +1,5 @@
+# "Show in folder" opens Thunar. Without this file, Nautilus answers when Thunar is not running.
+[D-BUS Service]
+Name=org.freedesktop.FileManager1
+Exec=/usr/bin/Thunar --gapplication-service
+SystemdService=thunar.service

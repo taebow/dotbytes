@@ -41,9 +41,12 @@ wl-clipboard
 [files]
 thunar
 thunar-volman
+thunar-archive-plugin
+file-roller
 tumbler
 gvfs
 gvfs-mtp
+xdg-user-dirs
 
 [theme]
 adw-gtk-theme
