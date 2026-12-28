@@ -15,6 +15,7 @@ zi light zsh-users/zsh-syntax-highlighting
 zi light zsh-users/zsh-autosuggestions
 zi light zsh-users/zsh-history-substring-search
 zi light starship/starship
+zi light zpm-zsh/helpers
 zi light zpm-zsh/ls
 
 zi snippet OMZL::git.zsh

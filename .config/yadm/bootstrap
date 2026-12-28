@@ -13,6 +13,14 @@ if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$login_shell" ]; then
     sudo chsh -s "$login_shell" "$USER"
 fi
 
+# Gives "sudo -s" the same zsh config and prompt
+sudo mkdir -p /root/.config
+for file in .zshrc .config/starship.toml; do
+    if ! sudo test -e "/root/$file"; then
+        sudo ln -s "$HOME/$file" "/root/$file"
+    fi
+done
+
 "$HOME/.local/bin/restore-secret.sh"
 
 
