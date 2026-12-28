@@ -1,2 +1,2 @@
 [yadm]
-	gpg-program = /home/th/.local/bin/yadm-gpg-wrapper
+	gpg-program = yadm-gpg-wrapper

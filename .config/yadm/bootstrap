@@ -1,6 +1,9 @@
 #!/bin/bash
 yadm alt
 
+# First, because it asks for the Bitwarden password and brings the wallpaper of the login screen
+"$HOME/.local/bin/restore-secret.sh"
+
 "$HOME/.local/bin/install-packages.sh"
 
 "$HOME/.local/bin/install-aur-packages.sh"
@@ -22,9 +25,6 @@ for file in .zshrc .config/starship.toml; do
         sudo ln -s "$HOME/$file" "/root/$file"
     fi
 done
-
-"$HOME/.local/bin/restore-secret.sh"
-
 
 # Dark mode and theme, which GTK apps read from these GNOME settings
 if [ -f "$HOME/.config/dconf/gnome-settings.ini" ]; then

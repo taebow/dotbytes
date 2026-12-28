@@ -23,6 +23,7 @@ gnome-keyring
 
 [sound]
 pipewire-pulse
+pipewire-jack
 wireplumber
 rtkit
 pavucontrol
