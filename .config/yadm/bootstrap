@@ -3,7 +3,15 @@ yadm alt
 
 "$HOME/.local/bin/install-packages.sh"
 
+"$HOME/.local/bin/install-aur-packages.sh"
+
 "$HOME/.local/bin/install-login-screen.sh"
+
+# archseed creates the user with bash
+login_shell="/usr/bin/zsh"
+if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$login_shell" ]; then
+    sudo chsh -s "$login_shell" "$USER"
+fi
 
 "$HOME/.local/bin/restore-secret.sh"
 

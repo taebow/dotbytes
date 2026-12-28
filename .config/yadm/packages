@@ -30,6 +30,9 @@ pavucontrol
 [keyboard-light]
 brightnessctl
 
+[dev]
+fnm
+
 [apps]
 kitty
 firefox

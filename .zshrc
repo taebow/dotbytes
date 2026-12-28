@@ -19,7 +19,6 @@ zi light zpm-zsh/ls
 
 zi snippet OMZL::git.zsh
 zi snippet OMZP::git
-zi snippet OMZP::nvm
 zi snippet OMZP::docker
 zi snippet OMZP::docker-compose
 zi snippet OMZL::history.zsh
@@ -37,7 +36,7 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 eval "$(starship init zsh)"
-source /usr/share/nvm/init-nvm.sh
+eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
 
 alias yay="yay --noconfirm"
 export GPG_TTY=$(tty)

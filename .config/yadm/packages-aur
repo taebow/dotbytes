@@ -1,0 +1,8 @@
+# Packages that these dotfiles need from the AUR. install-aur-packages.sh installs every line that is not
+# a [group] header, a comment or blank.
+
+[zsh]
+zinit
+
+[fonts]
+ttf-twemoji
