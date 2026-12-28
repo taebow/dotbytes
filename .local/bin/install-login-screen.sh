@@ -17,8 +17,9 @@ files=(
     usr/local/share/wayland-sessions/niri.desktop
 )
 
-# First, so that a failed build leaves the login screen as it is
-background="$(build-login-background.sh)"
+# Also builds the lock screen, which uses the same program. First, so that a failed build leaves the login screen
+# as it is
+background="$(build-lock-screen.sh)"
 sudo install -D -m 755 "$background" /usr/local/bin/login-background
 
 for file in "${files[@]}"; do

@@ -5,8 +5,8 @@
 use std::f32::consts::{PI, TAU};
 use std::ops::Range;
 
+use crate::glyph::Glyph;
 use crate::random::Random;
-use crate::screen::{Glyph, Screen};
 
 const ROW_HEIGHT: f32 = 2.0;
 
@@ -30,19 +30,25 @@ const CHANGES_PER_SECOND: f32 = 0.04;
 
 /// Light of a character on still water, from the deepest to the nearest.
 const STILL_LIGHT: Range<f32> = 0.05..0.5;
-/// The current that slowly moves the whole swarm, in columns per second.
-const CURRENT_SPEED: f32 = 1.2;
+/// Each character floats in its own direction, at its own speed in columns per second.
+const FLOAT_SPEED: Range<f32> = 0.4..4.0;
 /// Small swell that makes the still water shimmer.
 const SWELL_LIGHT: f32 = 0.09;
 
+/// Strength of all waves, on the login screen and on the lock screen: how far they carry the characters and how much
+/// they light them. 0 is still water, 1 is strong.
+const WAVE_INTENSITY: f32 = 0.2;
+/// Speed of all waves, on both screens. 1 crosses the screen in about 4 seconds, 0.5 in about 8.
+const WAVE_SPEED: f32 = 0.5;
+
 struct WaveShape {
-    /// Columns per second.
+    /// Columns per second, at full speed.
     speed: f32,
     /// Distance between two crests.
     length: f32,
-    /// How far a crest carries the characters.
+    /// How far a crest carries the characters, at full intensity.
     carry: f32,
-    /// How much a crest lights the characters.
+    /// How much a crest lights the characters, at full intensity.
     light: f32,
     /// Distance from the source where the wave has faded out.
     range: f32,
@@ -76,7 +82,7 @@ const MOUSE_WAVE: WaveShape = WaveShape {
 const SOURCE_DISTANCE: f32 = 45.0;
 const SECONDS_BETWEEN_WAVES: Range<f32> = 9.0..24.0;
 /// Fast typing makes many waves: more than this only looks like noise.
-const MOST_EDGE_WAVES: usize = 16;
+const MOST_EDGE_WAVES: usize = 32;
 
 /// The mouse makes a new wave after this way, but not more often than this time.
 const MOUSE_WAY_BETWEEN_WAVES: f32 = 5.0;
@@ -112,9 +118,20 @@ impl Point {
     }
 }
 
+/// A character of the swarm at one moment. Places are not rounded, and can be outside of the screen.
+pub struct Character {
+    pub column: f32,
+    pub row: f32,
+    pub glyph: Glyph,
+    /// From 0 to 1.
+    pub light: f32,
+}
+
 struct Particle {
     /// Place on still water.
     home: Point,
+    /// Columns per second, in each direction.
+    velocity: Point,
     glyph: Glyph,
     still_light: f32,
 }
@@ -139,9 +156,15 @@ impl Wave {
         edges * fading * (from_crest / self.shape.length * TAU).cos()
     }
 
+    /// How far a character at a distance from the source is carried away from it.
+    fn carry(&self, distance: f32) -> f32 {
+        self.height(distance) * self.shape.carry * WAVE_INTENSITY
+    }
+
     /// Light on a character at a distance from the source.
     fn light(&self, distance: f32) -> f32 {
-        self.height(distance) * self.shape.light * (distance / DARK_AROUND_SOURCE).min(1.0).powi(2)
+        let away_from_source = (distance / DARK_AROUND_SOURCE).min(1.0).powi(2);
+        self.height(distance) * self.shape.light * WAVE_INTENSITY * away_from_source
     }
 }
 
@@ -170,6 +193,7 @@ impl Swarm {
                     x: random.between(0.0..size.x),
                     y: random.between(0.0..size.y),
                 },
+                velocity: random_velocity(&mut random),
                 glyph: random_glyph(&mut random),
                 // Squared: more characters deep in the water than near the surface
                 still_light: STILL_LIGHT.start
@@ -190,10 +214,10 @@ impl Swarm {
     }
 
     /// Makes a wave where the mouse is, when it has moved far enough since the last one.
-    pub fn move_mouse(&mut self, column: usize, row: usize) {
+    pub fn move_mouse(&mut self, column: f32, row: f32) {
         let source = Point {
-            x: column as f32,
-            y: row as f32 * ROW_HEIGHT,
+            x: column,
+            y: row * ROW_HEIGHT,
         };
         let is_near = self
             .last_mouse_source
@@ -250,7 +274,7 @@ impl Swarm {
         let longest_way = self.size.length() + SOURCE_DISTANCE;
         for waves in [&mut self.edge_waves, &mut self.mouse_waves] {
             for wave in waves.iter_mut() {
-                wave.travelled += wave.shape.speed * elapsed;
+                wave.travelled += wave.shape.speed * WAVE_SPEED * elapsed;
             }
             waves.retain(|wave| {
                 wave.travelled < wave.shape.range.min(longest_way + wave.shape.reach())
@@ -259,37 +283,41 @@ impl Swarm {
     }
 
     fn step_particles(&mut self, elapsed: f32) {
-        let current = CURRENT_SPEED * elapsed;
-        for particle in &mut self.particles {
-            // Each direction depends only on the other axis, so the current never gathers the swarm in one place
-            let Point { x, y } = particle.home;
-            particle.home.x =
-                (x + current * (y * 0.05 + self.seconds * 0.11).sin()).rem_euclid(self.size.x);
-            particle.home.y =
-                (y + current * (x * 0.03 + self.seconds * 0.07).sin()).rem_euclid(self.size.y);
-
+        for Particle {
+            home,
+            velocity,
+            glyph,
+            ..
+        } in &mut self.particles
+        {
+            // Leaves on one side, comes back on the other
+            home.x = (home.x + velocity.x * elapsed).rem_euclid(self.size.x);
+            home.y = (home.y + velocity.y * elapsed).rem_euclid(self.size.y);
             if self.random.unit() < CHANGES_PER_SECOND * elapsed {
-                particle.glyph = random_glyph(&mut self.random);
+                *glyph = random_glyph(&mut self.random);
             }
         }
     }
 
-    pub fn draw(&self, screen: &mut Screen) {
-        for particle in &self.particles {
+    /// The characters where the waves have carried them.
+    pub fn characters(&self) -> impl Iterator<Item = Character> {
+        self.particles.iter().map(|particle| {
             let home = particle.home;
             let mut place = home;
             let mut light = particle.still_light + self.swell(home) * SWELL_LIGHT;
             for wave in self.edge_waves.iter().chain(&self.mouse_waves) {
                 let from_source = home.minus(wave.source);
                 let distance = from_source.length();
-                place = place.moved(from_source, wave.height(distance) * wave.shape.carry);
+                place = place.moved(from_source, wave.carry(distance));
                 light += wave.light(distance);
             }
-            let row = place.y / ROW_HEIGHT;
-            if place.x >= 0.0 && row >= 0.0 {
-                screen.put(place.x as usize, row as usize, particle.glyph, light);
+            Character {
+                column: place.x,
+                row: place.y / ROW_HEIGHT,
+                glyph: particle.glyph,
+                light: light.clamp(0.0, 1.0),
             }
-        }
+        })
     }
 
     /// Height of the small swell, from -1 to 1.
@@ -300,23 +328,34 @@ impl Swarm {
     }
 }
 
+/// All characters of the swarm. The place of a character here is the index of its glyph.
+pub fn alphabet() -> String {
+    [SYMBOLS, KOREAN, CHINESE].concat().into_iter().collect()
+}
+
+fn random_velocity(random: &mut Random) -> Point {
+    let speed = random.between(FLOAT_SPEED);
+    let (down, across) = random.between(0.0..TAU).sin_cos();
+    Point {
+        x: across * speed,
+        y: down * speed,
+    }
+}
+
 fn random_glyph(random: &mut Random) -> Glyph {
     let share = random.unit();
-    if share < CHINESE_SHARE {
-        Glyph {
-            character: random.choose(CHINESE),
-            is_wide: true,
-        }
+    let (group, group_start) = if share < CHINESE_SHARE {
+        (CHINESE, SYMBOLS.len() + KOREAN.len())
     } else if share < CHINESE_SHARE + KOREAN_SHARE {
-        Glyph {
-            character: random.choose(KOREAN),
-            is_wide: true,
-        }
+        (KOREAN, SYMBOLS.len())
     } else {
-        Glyph {
-            character: random.choose(SYMBOLS),
-            is_wide: false,
-        }
+        (SYMBOLS, 0)
+    };
+    let place = random.index(group.len());
+    Glyph {
+        index: group_start + place,
+        character: group[place],
+        is_wide: group_start >= SYMBOLS.len(),
     }
 }
 
@@ -360,7 +399,7 @@ mod tests {
             let source = swarm.edge_waves[0].source;
             assert!(!(0.0..160.0).contains(&source.x) || !(0.0..100.0).contains(&source.y));
 
-            step_for(&mut swarm, 6.0);
+            step_for(&mut swarm, 6.0 / WAVE_SPEED);
             assert!(swarm.edge_waves.is_empty());
         }
     }
@@ -377,19 +416,56 @@ mod tests {
     }
 
     #[test]
+    fn characters_float_in_all_directions_and_stay_spread() {
+        let mut swarm = swarm_without_own_waves(3);
+        let velocities: Vec<Point> = swarm
+            .particles
+            .iter()
+            .map(|particle| particle.velocity)
+            .collect();
+        for is_in_quarter in [
+            |velocity: &Point| velocity.x > 0.0 && velocity.y > 0.0,
+            |velocity: &Point| velocity.x > 0.0 && velocity.y < 0.0,
+            |velocity: &Point| velocity.x < 0.0 && velocity.y > 0.0,
+            |velocity: &Point| velocity.x < 0.0 && velocity.y < 0.0,
+        ] {
+            let count = velocities
+                .iter()
+                .filter(|velocity| is_in_quarter(velocity))
+                .count();
+            assert!(count > velocities.len() / 6);
+        }
+        assert!(
+            velocities
+                .iter()
+                .all(|velocity| (0.39..4.01).contains(&velocity.length()))
+        );
+
+        step_for(&mut swarm, 60.0);
+
+        let on_the_left = swarm
+            .particles
+            .iter()
+            .filter(|particle| particle.home.x < 80.0)
+            .count();
+        let half = swarm.particles.len() / 2;
+        assert!(on_the_left.abs_diff(half) < half / 5);
+    }
+
+    #[test]
     fn moving_mouse_makes_waves_at_its_place_and_a_still_mouse_makes_none() {
         let mut swarm = swarm_without_own_waves(3);
-        swarm.move_mouse(80, 25);
+        swarm.move_mouse(80.0, 25.0);
         assert_eq!(swarm.mouse_waves[0].source, Point { x: 80.0, y: 50.0 });
 
         step_for(&mut swarm, 0.5);
-        swarm.move_mouse(81, 25);
+        swarm.move_mouse(81.0, 25.0);
         assert_eq!(swarm.mouse_waves.len(), 1);
 
-        swarm.move_mouse(90, 25);
+        swarm.move_mouse(90.0, 25.0);
         assert_eq!(swarm.mouse_waves.len(), 2);
 
-        step_for(&mut swarm, 3.0);
+        step_for(&mut swarm, 3.0 / WAVE_SPEED);
         assert!(swarm.mouse_waves.is_empty());
     }
 
@@ -407,23 +483,31 @@ mod tests {
             travelled: 30.0,
             ..wave
         };
-        assert!(later.light(30.0) > 0.3);
+        assert!(later.light(30.0) > 0.4 * MOUSE_WAVE.light * WAVE_INTENSITY);
     }
 
     #[test]
     fn alphabet_has_no_character_twice_and_little_chinese() {
-        let mut alphabet = [SYMBOLS, KOREAN, CHINESE].concat();
-        let count = alphabet.len();
-        alphabet.sort_unstable();
-        alphabet.dedup();
-        assert_eq!(alphabet.len(), count);
+        let alphabet: Vec<char> = alphabet().chars().collect();
+        let mut sorted = alphabet.clone();
+        sorted.sort_unstable();
+        sorted.dedup();
+        assert_eq!(sorted.len(), alphabet.len());
 
         let mut random = Random::from_seed(5);
-        let glyphs: Vec<char> = (0..10_000)
-            .map(|_| random_glyph(&mut random).character)
-            .collect();
+        let glyphs: Vec<Glyph> = (0..10_000).map(|_| random_glyph(&mut random)).collect();
+        assert!(
+            glyphs
+                .iter()
+                .all(|glyph| alphabet[glyph.index] == glyph.character)
+        );
+
         let share = |group: &[char]| {
-            glyphs.iter().filter(|glyph| group.contains(glyph)).count() as f32 / 10_000.0
+            let count = glyphs
+                .iter()
+                .filter(|glyph| group.contains(&glyph.character))
+                .count();
+            count as f32 / glyphs.len() as f32
         };
         assert!((share(CHINESE) - CHINESE_SHARE).abs() < 0.01);
         assert!((share(KOREAN) - KOREAN_SHARE).abs() < 0.02);

@@ -10,6 +10,8 @@ wl-mirror
 noctalia
 
 [lock]
+quickshell
+qt6-shadertools
 swaylock
 swayidle
 

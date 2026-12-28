@@ -1,8 +1,8 @@
-timeout 300 'swaylock -f'
+timeout 300 '~/.local/bin/lock-screen.sh'
 timeout 900 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors'
 # On the charger the laptop stays awake, so long jobs continue
 timeout 900 'systemd-ac-power || systemctl suspend'
-before-sleep 'swaylock -f'
+before-sleep '~/.local/bin/lock-screen.sh'
 # Without this, the screen stays off after opening the lid, until a key press
 after-resume 'niri msg action power-on-monitors'
-lock 'swaylock -f'
+lock '~/.local/bin/lock-screen.sh'

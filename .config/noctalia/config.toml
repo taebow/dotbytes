@@ -30,16 +30,16 @@ transition = []
 [wallpaper.default]
 path = "~/.local/share/backgrounds/wallhaven-3qgj2d.png"
 
-# swaylock and swayidle lock the screen
+# lock-screen.sh and swayidle lock the screen
 [lockscreen]
 enabled = false
 
-# With the lock screen off, Noctalia hides its own Lock button: this one starts swaylock
+# With the lock screen off, Noctalia hides its own Lock button: this one starts ours
 [[shell.session.actions]]
 action = "command"
 label = "Lock"
 glyph = "lock"
-command = "swaylock -f"
+command = "~/.local/bin/lock-screen.sh"
 
 [[shell.session.actions]]
 action = "logout"

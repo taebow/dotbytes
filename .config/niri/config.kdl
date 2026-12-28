@@ -122,7 +122,7 @@ binds {
     Mod+S { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
     // Stay awake, for talks and films: no lock, no screen off; press again to stop
     Mod+C { spawn "noctalia" "msg" "caffeine-toggle"; }
-    Mod+L { spawn "swaylock" "-f"; }
+    Mod+L { spawn "~/.local/bin/lock-screen.sh"; }
     Mod+Shift+E { quit; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 

@@ -36,8 +36,9 @@ impl Random {
         range.start + self.unit() * (range.end - range.start)
     }
 
-    pub fn choose<T: Copy>(&mut self, items: &[T]) -> T {
-        items[(self.unit() * items.len() as f32) as usize]
+    /// A place in a list of this length.
+    pub fn index(&mut self, length: usize) -> usize {
+        (self.unit() * length as f32) as usize
     }
 }
 

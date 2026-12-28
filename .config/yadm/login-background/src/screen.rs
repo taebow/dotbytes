@@ -2,22 +2,11 @@
 
 use std::fmt::Write;
 
-/// Colours from still water to the top of a wave: the Neon HUD palette.
-const GRADIENT: [(f32, [f32; 3]); 4] = [
-    (0.0, [42.0, 40.0, 66.0]),
-    (0.35, [95.0, 91.0, 130.0]),
-    (0.7, [168.0, 155.0, 240.0]),
-    (1.0, [127.0, 212.0, 230.0]),
-];
+use crate::glyph::{Glyph, colour};
+use crate::swarm::Character;
+
 /// Few steps, so that a small change of light does not redraw the cell.
 const SHADES: u8 = 32;
-
-#[derive(Clone, Copy, PartialEq, Debug)]
-pub struct Glyph {
-    pub character: char,
-    /// Korean and Chinese characters take two cells.
-    pub is_wide: bool,
-}
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Cell {
@@ -50,8 +39,16 @@ impl Screen {
         self.cells.fill(Cell::Empty);
     }
 
+    /// Puts a character in the cell where it is.
+    pub fn draw(&mut self, character: &Character) {
+        if character.column >= 0.0 && character.row >= 0.0 {
+            let (column, row) = (character.column as usize, character.row as usize);
+            self.put(column, row, character.glyph, character.light);
+        }
+    }
+
     /// Puts a glyph on the grid. `light` goes from 0 to 1; where two glyphs meet, the brighter one stays.
-    pub fn put(&mut self, column: usize, row: usize, glyph: Glyph, light: f32) {
+    fn put(&mut self, column: usize, row: usize, glyph: Glyph, light: f32) {
         let width = if glyph.is_wide { 2 } else { 1 };
         if column + width > self.columns || (row + 1) * self.columns > self.cells.len() {
             return;
@@ -116,26 +113,17 @@ impl Screen {
     }
 }
 
-fn colour(light: f32) -> [u8; 3] {
-    let end = GRADIENT
-        .iter()
-        .position(|&(stop, _)| light <= stop)
-        .unwrap_or(GRADIENT.len() - 1)
-        .max(1);
-    let ((from, dark), (to, bright)) = (GRADIENT[end - 1], GRADIENT[end]);
-    let share = (light - from) / (to - from);
-    std::array::from_fn(|channel| (dark[channel] + (bright[channel] - dark[channel]) * share) as u8)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     const NARROW: Glyph = Glyph {
+        index: 0,
         character: '+',
         is_wide: false,
     };
     const WIDE: Glyph = Glyph {
+        index: 1,
         character: '水',
         is_wide: true,
     };
@@ -183,11 +171,5 @@ mod tests {
         screen.put(0, 1, NARROW, 0.9);
 
         assert_eq!(changes(&mut screen), "");
-    }
-
-    #[test]
-    fn colours_go_from_the_darkest_to_the_brightest_stop() {
-        assert_eq!(colour(0.0), [42, 40, 66]);
-        assert_eq!(colour(1.0), [127, 212, 230]);
     }
 }
