@@ -35,3 +35,25 @@
 
 menubar { background-color: @window_bg_color; }
 button.suggested-action, button.suggested-action label { color: @accent_fg_color; }
+
+/* Small corners, same as geometry-corner-radius in ~/.config/niri/config.kdl. Round things stay round:
+   switches, radio buttons, sliders, window buttons. GTK 3 and 4 name parts differently, hence two names for some */
+button:not(.circular):not(.titlebutton):not(.sidebar-button), splitbutton, menubutton, toggle-group,
+entry, spinbutton, textview text, tooltip, calendar, frame, checkbutton,
+modelbutton, menu, menuitem, menubar > item, menubar > menuitem,
+popover.background, popover > contents, popover.menu row, decoration,
+row, flowboxchild, gridview > child, iconview, .view,
+list.content, list.boxed-list, .card, .toolbar.osd, .nautilus-pathbar, notebook > header tab, tabbar tab, tabboxchild,
+floating-sheet > sheet, dialog-host > dialog sheet, window.dialog, window.messagedialog { border-radius: 4px; }
+check, shortcut, .keycap { border-radius: 3px; }
+
+/* Joined buttons: only the two ends have corners */
+.linked:not(.vertical) > button:not(:first-child), .linked:not(.vertical) > entry:not(:first-child),
+splitbutton > menubutton > button { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.linked:not(.vertical) > button:not(:last-child), .linked:not(.vertical) > entry:not(:last-child),
+splitbutton > button { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.linked.vertical > button:not(:first-child), .linked.vertical > entry:not(:first-child) { border-top-left-radius: 0; border-top-right-radius: 0; }
+.linked.vertical > button:not(:last-child), .linked.vertical > entry:not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+spinbutton > button, header > button, list.content > row, list.boxed-list > row { border-radius: 0; }
+list.content > row:first-child, list.boxed-list > row:first-child { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+list.content > row:last-child, list.boxed-list > row:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }

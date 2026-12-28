@@ -1,0 +1,14 @@
+/* Small corners, same as the windows (geometry-corner-radius in ~/.config/niri/config.kdl) and the GTK programs.
+   The bootstrap links this file into the Firefox profile */
+:root {
+    --border-radius-small: 4px !important;
+    --border-radius-medium: 4px !important;
+    --border-radius-large: 4px !important;
+    --border-radius-xlarge: 4px !important;
+    --button-border-radius: 4px !important;
+    --toolbarbutton-border-radius: 4px !important;
+    --tab-border-radius: 4px !important;
+    --urlbar-border-radius: 4px !important;
+    --panel-border-radius: 4px !important;
+}
+#urlbar { --urlbar-border-radius: 4px !important; }

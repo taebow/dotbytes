@@ -1,2 +1,5 @@
 /* Same palette as the GTK 3 apps */
 @import url("../gtk-3.0/gtk.css");
+
+/* Corners of windows that draw their own frame; only GTK 4 knows this name */
+window { --window-radius: 4px; }
