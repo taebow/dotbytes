@@ -17,10 +17,12 @@ files=(
     usr/local/share/wayland-sessions/niri.desktop
 )
 
-# Also builds the lock screen, which uses the same program. First, so that a failed build leaves the login screen
-# as it is
-background="$(build-lock-screen.sh)"
+# The lock screen uses it too. First, so that a failed build leaves the login screen as it is
+background="$(build-login-background.sh)"
 sudo install -D -m 755 "$background" /usr/local/bin/login-background
+for file in login.qml Swarm.qml Colours.qml shaders/swarm.frag.qsb; do
+    sudo install -D -m 644 "$HOME/.config/quickshell/lock/$file" "/usr/local/share/login-background/$file"
+done
 
 for file in "${files[@]}"; do
     sed "s/LOGIN_USER/$USER/" "$rootfs/$file" | sudo install -D -m 644 /dev/stdin "/$file"

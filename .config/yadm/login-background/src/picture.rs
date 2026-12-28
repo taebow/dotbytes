@@ -1,10 +1,10 @@
 //! Picture that tells the graphics card what to draw. It is not made to be looked at.
 //!
 //! Each cell of the screen is two pixels:
-//! 1. index of the glyph plus one (0: empty cell), then the place inside the cell, from left and from top;
+//! 1. place in the alphabet plus one (0: empty cell), then the place inside the cell, from left and from top;
 //! 2. colour.
 
-use crate::glyph::colour;
+use crate::colour::colour;
 use crate::swarm::Character;
 
 const BYTES_PER_CELL: usize = 6;
@@ -55,7 +55,7 @@ impl Picture {
         let start = self.header_length + cell * BYTES_PER_CELL;
         self.file[start..start + BYTES_PER_CELL].copy_from_slice(&[
             // The alphabet is far smaller than a byte: a test checks it
-            (character.glyph.index + 1) as u8,
+            (character.glyph + 1) as u8,
             ((character.column - column) * PLACE_STEPS) as u8,
             ((character.row - row) * PLACE_STEPS) as u8,
             red,
@@ -72,18 +72,13 @@ impl Picture {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::glyph::Glyph;
     use crate::swarm::alphabet;
 
-    fn character(column: f32, row: f32, index: usize, light: f32) -> Character {
+    fn character(column: f32, row: f32, glyph: usize, light: f32) -> Character {
         Character {
             column,
             row,
-            glyph: Glyph {
-                index,
-                character: '+',
-                is_wide: false,
-            },
+            glyph,
             light,
         }
     }

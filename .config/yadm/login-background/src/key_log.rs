@@ -45,6 +45,10 @@ impl KeyLog {
     /// # Errors
     /// When the file cannot be read.
     pub fn count_new_keys(&mut self) -> io::Result<usize> {
+        // Another screen has emptied the file
+        if self.file.metadata()?.len() < self.file.stream_position()? {
+            self.file.rewind()?;
+        }
         let mut output = Vec::new();
         self.file.read_to_end(&mut output)?;
         if self.file.stream_position()? > LARGEST_FILE {
@@ -118,5 +122,19 @@ mod tests {
         let mut escape = Escape::Outside;
         assert_eq!(count_keys(&mut escape, b"\x1b[9"), 0);
         assert_eq!(count_keys(&mut escape, b";30H*"), 1);
+    }
+
+    #[test]
+    fn two_screens_can_read_the_same_file() {
+        let path = std::env::temp_dir().join(format!("key-log-test-{}", std::process::id()));
+        let mut first = KeyLog::open(&path).unwrap();
+        std::fs::write(&path, "\x1b[9;30H**").unwrap();
+        assert_eq!(first.count_new_keys().unwrap(), 2);
+
+        let mut second = KeyLog::open(&path).unwrap();
+        std::fs::write(&path, "*").unwrap();
+        assert_eq!(first.count_new_keys().unwrap(), 1);
+        assert_eq!(second.count_new_keys().unwrap(), 1);
+        std::fs::remove_file(&path).unwrap();
     }
 }

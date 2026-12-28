@@ -46,10 +46,13 @@ window-rule {
 environment {
     // The login screen runs as the user greeter, who has no home folder
     XDG_CACHE_HOME "/var/cache/tuigreet"
+    XDG_CONFIG_HOME "/var/cache/tuigreet"
+    XDG_DATA_HOME "/var/cache/tuigreet"
+    XDG_STATE_HOME "/var/cache/tuigreet"
 }
 
 // "script" copies what tuigreet prints to a file. The background counts the stars of the password there, to make
 // a wave for each key, so it never receives the keys. tuigreet exits after the login, then niri must exit too.
-spawn-sh-at-startup "kitten panel --edge=background --config=/etc/greetd/kitty.conf -o font_size=10 /usr/local/bin/login-background $XDG_RUNTIME_DIR/login-output.log"
+spawn-sh-at-startup "LOGIN_OUTPUT=$XDG_RUNTIME_DIR/login-output.log exec quickshell -p /usr/local/share/login-background/login.qml"
 spawn-sh-at-startup "kitty --class login --config /etc/greetd/kitty.conf -o background_opacity=0.9 script --quiet --flush --append --log-out $XDG_RUNTIME_DIR/login-output.log --command 'tuigreet --config /etc/greetd/tuigreet.toml'; niri msg action quit --skip-confirmation"
 spawn-at-startup "swayidle" "-C" "/dev/null" "timeout" "300" "niri msg action power-off-monitors"

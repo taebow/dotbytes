@@ -5,15 +5,14 @@
 use std::f32::consts::{PI, TAU};
 use std::ops::Range;
 
-use crate::glyph::Glyph;
 use crate::random::Random;
 
 const ROW_HEIGHT: f32 = 2.0;
 
 /// Cells of the screen for each character of the swarm.
 const CELLS_PER_PARTICLE: usize = 7;
-/// One symbol of each shape: two that look alike at this size, such as ♣ and ☘, would waste a place. All of them
-/// take one cell, which excludes the symbols that terminals show as emoji, such as ⚓.
+/// One symbol of each shape: two that look alike at this size, such as ♣ and ☘, would waste a place. None that fonts
+/// show as emoji, such as ⚓.
 const SYMBOLS: &[char] = &[
     'λ', 'Σ', 'Ω', 'π', 'ψ', '∞', '∫', '√', '≈', '∀', '∴', '§', '¶', '&', '@', '#', '%', '?', '†',
     '{', '€', '¥', '→', '↻', '⇄', '↯', '↵', '⌘', '⌂', '⏻', '◆', '□', '▲', '★', '☾', '▞', '⣿', '♪',
@@ -122,7 +121,8 @@ impl Point {
 pub struct Character {
     pub column: f32,
     pub row: f32,
-    pub glyph: Glyph,
+    /// Place in the alphabet.
+    pub glyph: usize,
     /// From 0 to 1.
     pub light: f32,
 }
@@ -132,7 +132,8 @@ struct Particle {
     home: Point,
     /// Columns per second, in each direction.
     velocity: Point,
-    glyph: Glyph,
+    /// Place in the alphabet.
+    glyph: usize,
     still_light: f32,
 }
 
@@ -328,7 +329,7 @@ impl Swarm {
     }
 }
 
-/// All characters of the swarm. The place of a character here is the index of its glyph.
+/// All characters of the swarm.
 pub fn alphabet() -> String {
     [SYMBOLS, KOREAN, CHINESE].concat().into_iter().collect()
 }
@@ -342,7 +343,8 @@ fn random_velocity(random: &mut Random) -> Point {
     }
 }
 
-fn random_glyph(random: &mut Random) -> Glyph {
+/// Place of a character in the alphabet.
+fn random_glyph(random: &mut Random) -> usize {
     let share = random.unit();
     let (group, group_start) = if share < CHINESE_SHARE {
         (CHINESE, SYMBOLS.len() + KOREAN.len())
@@ -351,12 +353,7 @@ fn random_glyph(random: &mut Random) -> Glyph {
     } else {
         (SYMBOLS, 0)
     };
-    let place = random.index(group.len());
-    Glyph {
-        index: group_start + place,
-        character: group[place],
-        is_wide: group_start >= SYMBOLS.len(),
-    }
+    group_start + random.index(group.len())
 }
 
 #[cfg(test)]
@@ -495,18 +492,11 @@ mod tests {
         assert_eq!(sorted.len(), alphabet.len());
 
         let mut random = Random::from_seed(5);
-        let glyphs: Vec<Glyph> = (0..10_000).map(|_| random_glyph(&mut random)).collect();
-        assert!(
-            glyphs
-                .iter()
-                .all(|glyph| alphabet[glyph.index] == glyph.character)
-        );
-
+        let glyphs: Vec<char> = (0..10_000)
+            .map(|_| alphabet[random_glyph(&mut random)])
+            .collect();
         let share = |group: &[char]| {
-            let count = glyphs
-                .iter()
-                .filter(|glyph| group.contains(&glyph.character))
-                .count();
+            let count = glyphs.iter().filter(|glyph| group.contains(glyph)).count();
             count as f32 / glyphs.len() as f32
         };
         assert!((share(CHINESE) - CHINESE_SHARE).abs() < 0.01);

@@ -7,8 +7,11 @@ Item {
     id: swarm
 
     required property string name
+    // File with the output of the login box, where the program counts the keys
+    property string keyLog: ""
+    property alias cursorShape: mouseArea.cursorShape
     readonly property string program: Quickshell.env("LOGIN_BACKGROUND") || "/usr/local/bin/login-background"
-    // Same cells as on the login screen
+    // Pixels of one column and one row of the swarm
     readonly property size cell: Qt.size(8, 16)
     readonly property size grid: Qt.size(Math.ceil(width / cell.width), Math.ceil(height / cell.height))
     property bool isWaiting: false
@@ -18,10 +21,6 @@ Item {
         background.write("key\n");
     }
 
-    function moveMouse(x, y) {
-        background.write(`mouse ${(x / cell.width).toFixed(2)} ${(y / cell.height).toFixed(2)}\n`);
-    }
-
     function start() {
         if (background.running && grid.width > 0 && grid.height > 0)
             background.write(`size ${grid.width} ${grid.height}\n`);
@@ -29,9 +28,16 @@ Item {
 
     onGridChanged: start()
 
+    MouseArea {
+        id: mouseArea
+        anchors.fill: parent
+        hoverEnabled: true
+        onPositionChanged: mouse => background.write(`mouse ${(mouse.x / swarm.cell.width).toFixed(2)} ${(mouse.y / swarm.cell.height).toFixed(2)}\n`)
+    }
+
     Process {
         id: background
-        command: [swarm.program, "--pictures", `${Quickshell.env("XDG_RUNTIME_DIR")}/lock-pictures-${swarm.name}`]
+        command: [swarm.program, `${Quickshell.env("XDG_RUNTIME_DIR")}/swarm-pictures-${swarm.name}`].concat(swarm.keyLog ? [swarm.keyLog] : [])
         running: true
         stdinEnabled: true
         onStarted: swarm.start()

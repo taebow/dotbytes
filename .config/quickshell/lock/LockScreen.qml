@@ -18,13 +18,7 @@ Rectangle {
         id: swarm
         anchors.fill: parent
         name: lockScreen.screenName
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        hoverEnabled: true
         cursorShape: Qt.BlankCursor
-        onPositionChanged: mouse => swarm.moveMouse(mouse.x, mouse.y)
     }
 
     Ring {
