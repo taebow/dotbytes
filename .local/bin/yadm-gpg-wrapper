@@ -9,9 +9,11 @@ passphrase="$(read_passphrase)" || {
     exit 1
   }
   export BW_SESSION
-  passphrase="$(read_passphrase)" || {
-    echo 'Cannot find the yadm item in Bitwarden.' >&2
-    exit 1
-  }
+  passphrase="$(read_passphrase)" || echo 'Cannot find the yadm item in Bitwarden.' >&2
+  # Makes the session key useless; a session that was already open in the terminal stays open
+  bw lock </dev/null >/dev/null
+  [ -n "$passphrase" ] || exit 1
 }
+# gpg-agent outlives this script and would keep the key
+unset BW_SESSION
 exec gpg --batch --passphrase-file <(printf '%s' "$passphrase") "$@"

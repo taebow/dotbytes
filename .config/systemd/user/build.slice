@@ -1,0 +1,6 @@
+[Unit]
+Description=Builds, yielding the CPU to the desktop
+
+[Slice]
+# Default weight is 100: builds use idle cores, and give them back when the desktop needs them.
+CPUWeight=20

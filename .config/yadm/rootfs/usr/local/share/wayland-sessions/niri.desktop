@@ -1,0 +1,8 @@
+[Desktop Entry]
+# The login screen takes this entry instead of the packaged one, because it reads /usr/local/share first.
+# systemd-cat sends the start messages to the system log: journalctl -t niri-session
+Name=Niri
+Comment=A scrollable-tiling Wayland compositor
+Exec=systemd-cat -t niri-session niri-session
+Type=Application
+DesktopNames=niri

@@ -114,6 +114,8 @@ binds {
     Mod+N { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
     Mod+A { spawn "noctalia" "msg" "panel-toggle" "control-center" "audio"; }
     Mod+S { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+    // Stay awake, for talks and films: no lock, no screen off; press again to stop
+    Mod+C { spawn "noctalia" "msg" "caffeine-toggle"; }
     Mod+L { spawn "swaylock" "-f"; }
     Mod+Shift+E { quit; }
     Mod+Shift+Slash { show-hotkey-overlay; }
@@ -165,6 +167,8 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    // Draw arrows and text on it before the copy
+    Shift+Print { spawn "noctalia" "msg" "screenshot-annotate"; }
 
     // Sound and brightness
     XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }

@@ -6,7 +6,7 @@ rootfs="$HOME/.config/yadm/rootfs"
 wallpaper="$HOME/.local/share/backgrounds/wallhaven-3qgj2d.png"
 greeter_state="/var/lib/noctalia-greeter"
 
-for file in etc/greetd/config.toml etc/pam.d/greetd; do
+for file in etc/greetd/config.toml etc/pam.d/greetd usr/local/share/wayland-sessions/niri.desktop; do
     sudo install -D -m 644 "$rootfs/$file" "/$file"
 done
 

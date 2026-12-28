@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs cargo in build.slice, so that all builds together yield the CPU to the desktop.
+real_cargo=/usr/bin/cargo
+
+# A nested cargo is already in the slice; without a user systemd there is no slice to join.
+if grep -q '/build\.slice/' /proc/self/cgroup || [ ! -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/systemd/private" ]; then
+    exec "$real_cargo" "$@"
+fi
+exec systemd-run --user --scope --quiet --collect --slice=build.slice -- "$real_cargo" "$@"

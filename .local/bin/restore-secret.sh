@@ -7,7 +7,8 @@ umask 077
 export PATH="$HOME/.local/bin:$PATH"
 
 # Unlocked here and not in the bootstrap, so that the AUR build scripts never see the session
-case "$(bw --nointeraction status </dev/null | jq -r .status)" in
+vault_status="$(bw --nointeraction status </dev/null | jq -r .status)"
+case "$vault_status" in
   unauthenticated) BW_SESSION="$(bw login --raw)" ;;
   locked) BW_SESSION="$(bw unlock --raw)" ;;
 esac || {
@@ -15,6 +16,10 @@ esac || {
   exit 1
 }
 export BW_SESSION
+# A session that was already open in the terminal stays open
+if [ "$vault_status" != unlocked ]; then
+  trap 'bw lock </dev/null >/dev/null' EXIT
+fi
 
 # secrets.env comes from the archive: if it exists, the archive was already decrypted
 if [ ! -e "$HOME/.config/yadm/secrets.env" ]; then

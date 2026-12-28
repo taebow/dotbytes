@@ -4,6 +4,7 @@
 [niri]
 niri
 xwayland-satellite
+wl-mirror
 
 [shell]
 noctalia
