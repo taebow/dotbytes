@@ -62,6 +62,9 @@ layout {
     }
 }
 
+// Four times as fast as normal
+animations { slowdown 0.25; }
+
 hotkey-overlay { skip-at-startup; }
 
 // Alt+Tab: small previews, so that more windows fit in the row
