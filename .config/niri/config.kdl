@@ -93,8 +93,10 @@ window-rule {
     default-window-height { fixed 860; }
 }
 
-// Bar, launcher, notifications, wallpaper, lock screen, night light and admin password window
+// Bar, launcher, notifications, wallpaper, night light and admin password window
 spawn-at-startup "noctalia"
+// Locks the screen and puts the laptop to sleep: ~/.config/swayidle/config. -w: sleep waits for the lock
+spawn-at-startup "swayidle" "-w"
 // USB drives are mounted only while Thunar runs in the background
 spawn-at-startup "thunar" "--daemon"
 
@@ -112,7 +114,7 @@ binds {
     Mod+N { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
     Mod+A { spawn "noctalia" "msg" "panel-toggle" "control-center" "audio"; }
     Mod+S { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
-    Mod+L { spawn "noctalia" "msg" "session" "lock"; }
+    Mod+L { spawn "swaylock" "-f"; }
     Mod+Shift+E { quit; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 

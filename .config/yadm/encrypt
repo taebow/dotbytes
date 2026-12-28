@@ -1,3 +1,4 @@
 .ssh/config
 .ssh/*.pub
 .config/yadm/secrets.env
+.local/share/backgrounds/wallhaven-3qgj2d.png

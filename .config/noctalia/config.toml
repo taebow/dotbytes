@@ -1,4 +1,4 @@
-# Noctalia: bar, launcher, notifications, lock screen, wallpaper, night light and on-screen display.
+# Noctalia: bar, launcher, notifications, wallpaper, night light and on-screen display.
 # Check: noctalia config validate. The settings window writes to ~/.local/state/noctalia/settings.toml, which wins.
 
 [shell]
@@ -30,40 +30,29 @@ transition = []
 [wallpaper.default]
 path = "~/.local/share/backgrounds/wallhaven-3qgj2d.png"
 
+# swaylock and swayidle lock the screen
 [lockscreen]
-transition = []
+enabled = false
 
-# Only a password field, in the middle of the screen; errors and Caps Lock still show above it
-[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-type = "login_box"
-output = "eDP-1"
-cx = 960.0
-cy = 600.0
-placement_width = 1920.0
-placement_height = 1200.0
+# With the lock screen off, Noctalia hides its own Lock button: this one starts swaylock
+[[shell.session.actions]]
+action = "command"
+label = "Lock"
+glyph = "lock"
+command = "swaylock -f"
 
-[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-layout = "compact"
-show_session_buttons = false
-show_media = false
-show_weather = false
-show_login_button = false
-show_password_reveal = false
-show_keyboard_layout = false
-show_unlock_hint = false
-center_password_text = true
-background_radius = 9.0
+[[shell.session.actions]]
+action = "logout"
 
-[idle]
-behavior_order = ["lock", "screen-off"]
+[[shell.session.actions]]
+action = "suspend"
 
-[idle.behavior.lock]
-timeout = 300
-action = "lock"
+[[shell.session.actions]]
+action = "reboot"
 
-[idle.behavior.screen-off]
-timeout = 330
-action = "screen_off"
+[[shell.session.actions]]
+action = "shutdown"
+variant = "destructive"
 
 # Each change of temperature takes one hour, half before and half after these times
 [location]

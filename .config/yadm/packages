@@ -4,13 +4,17 @@
 [niri]
 niri
 xwayland-satellite
-swaybg
-waybar
-fuzzel
-swaync
 
 [shell]
 noctalia
+
+[lock]
+swaylock
+swayidle
+
+[login-screen]
+greetd
+noctalia-greeter
 
 [portals]
 xdg-desktop-portal-gnome
@@ -20,16 +24,16 @@ gnome-keyring
 [sound]
 pipewire-pulse
 wireplumber
-wiremix
+rtkit
 pavucontrol
 
-[keys]
-swayosd
+[keyboard-light]
 brightnessctl
 
 [apps]
 kitty
 firefox
+imv
 
 [clipboard]
 wl-clipboard
@@ -37,20 +41,9 @@ wl-clipboard
 [files]
 thunar
 thunar-volman
+tumbler
 gvfs
-
-[bluetooth]
-bluetui
-
-[battery]
-batsignal
-
-[admin-password]
-mate-polkit
-
-[login-screen]
-greetd
-noctalia-greeter
+gvfs-mtp
 
 [theme]
 adw-gtk-theme
@@ -58,14 +51,3 @@ adw-gtk-theme
 [fonts]
 ttf-hack-nerd
 adwaita-fonts
-
-[lock]
-swaylock
-swayidle
-
-[night-light]
-gammastep
-python-gobject
-python-pyxdg
-gtk3
-libappindicator

@@ -8,7 +8,7 @@ yadm alt
 "$HOME/.local/bin/restore-secret.sh"
 
 
-# Restore GNOME settings
+# Dark mode and theme, which GTK apps read from these GNOME settings
 if [ -f "$HOME/.config/dconf/gnome-settings.ini" ]; then
     if [ -n "$DBUS_SESSION_BUS_ADDRESS" ]; then
         dconf load / < "$HOME/.config/dconf/gnome-settings.ini"
