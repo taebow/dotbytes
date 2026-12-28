@@ -26,6 +26,10 @@ for file in .zshrc .config/starship.toml; do
     fi
 done
 
+# With Adwaita themes, Firefox uses its own grey. This makes it read the colours of ~/.config/gtk-3.0/gtk.css
+firefox_policies="etc/firefox/policies/policies.json"
+sudo install -D -m 644 "$HOME/.config/yadm/rootfs/$firefox_policies" "/$firefox_policies"
+
 # Dark mode and theme, which GTK apps read from these GNOME settings
 if [ -f "$HOME/.config/dconf/gnome-settings.ini" ]; then
     if [ -n "$DBUS_SESSION_BUS_ADDRESS" ]; then
