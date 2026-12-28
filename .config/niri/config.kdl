@@ -99,6 +99,20 @@ window-rule {
     default-window-height { fixed 860; }
 }
 
+// A window scrolled out to the left would show between the screen edge and the bar.
+// This shadow of the bar covers that strip, in the colour the wallpaper has there
+layer-rule {
+    match namespace="^noctalia-bar-main$"
+    geometry-corner-radius 4
+    shadow {
+        on
+        softness 0
+        spread 0
+        offset x=-10 y=0
+        color "#1e1e2e"
+    }
+}
+
 // Bar, launcher, notifications, wallpaper, night light and admin password window
 spawn-at-startup "noctalia"
 // Locks the screen and puts the laptop to sleep: ~/.config/swayidle/config. -w: sleep waits for the lock
