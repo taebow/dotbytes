@@ -30,7 +30,7 @@ custom_palette = "NeonHUD"
 transition = []
 
 [wallpaper.default]
-path = "~/.local/share/backgrounds/wallhaven-3qgj2d.png"
+path = "~/.local/share/backgrounds/sagittarius-a-black-5120x2880-25401.jpg"
 
 # lock-screen.sh and swayidle lock the screen
 [lockscreen]
