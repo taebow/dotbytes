@@ -32,7 +32,7 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 
 // Neon HUD palette, same as kitty and Zed
 layout {
-    gaps 2
+    gaps 6
     background-color "#1c1a2c"
     // Windows open on half the screen, side by side in a row; Super+M switches between half and whole
     default-column-width { proportion 0.5; }
@@ -120,6 +120,8 @@ binds {
     Mod+W repeat=false { close-window; }
     Mod+F { fullscreen-window; }
     Mod+M { switch-preset-column-width; }
+    // Everything below the bar, without gap or border
+    Mod+Shift+M { maximize-window-to-edges; }
     Mod+O repeat=false { toggle-overview; }
     Mod+Space { toggle-window-floating; }
     Mod+Shift+Space { switch-focus-between-floating-and-tiling; }

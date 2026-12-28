@@ -28,7 +28,7 @@ custom_palette = "NeonHUD"
 transition = []
 
 [wallpaper.default]
-path = "~/.local/share/backgrounds/2026-12-04-10-17-28-fluid-art-blue-3840x2160-28552.jpg"
+path = "~/.local/share/backgrounds/wallhaven-3qgj2d.png"
 
 [lockscreen]
 transition = []

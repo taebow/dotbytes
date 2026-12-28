@@ -31,7 +31,7 @@ hover = "#36345a"
 on_hover = "#c9d1e0"
 
 [appearance.wallpaper]
-path = "/var/lib/noctalia-greeter/wallpaper.jpg"
+path = "/var/lib/noctalia-greeter/wallpaper.png"
 fill_mode = "crop"
 blur = 0.4
 tint = 0.3
