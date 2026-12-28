@@ -7,6 +7,8 @@ yadm alt
 
 "$HOME/.local/bin/install-login-screen.sh"
 
+"$HOME/.local/bin/install-laptop-files.sh"
+
 # archseed creates the user with bash
 login_shell="/usr/bin/zsh"
 if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$login_shell" ]; then

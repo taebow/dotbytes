@@ -1,0 +1,2 @@
+# The lid sensor is defective: without this, niri turns the screen off and libinput disables the touchpad.
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Lid Switch", ENV{LIBINPUT_IGNORE_DEVICE}="1"
