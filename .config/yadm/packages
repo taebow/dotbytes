@@ -56,5 +56,7 @@ xdg-user-dirs
 adw-gtk-theme
 
 [fonts]
+ttf-dejavu
+noto-fonts-cjk
 ttf-hack-nerd
 adwaita-fonts
