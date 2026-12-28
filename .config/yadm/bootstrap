@@ -1,7 +1,7 @@
 #!/bin/bash
 yadm alt
 
-# First, because it asks for the Bitwarden password and brings the wallpaper of the login screen
+# First, because it asks for the Bitwarden password and brings the wallpaper
 "$HOME/.local/bin/restore-secret.sh"
 
 "$HOME/.local/bin/install-packages.sh"
