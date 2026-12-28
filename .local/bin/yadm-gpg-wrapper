@@ -1,6 +1,17 @@
 #!/bin/bash
-passphrase="$(bw --nointeraction get notes yadm </dev/null)" || {
-  echo 'Cannot read the yadm item. Run: export BW_SESSION="$(bw unlock --raw)"' >&2
-  exit 1
+# Gives gpg the passphrase of the yadm archive, from the Bitwarden item "yadm".
+read_passphrase() { bw --nointeraction get notes yadm </dev/null 2>/dev/null; }
+
+passphrase="$(read_passphrase)" || {
+  # From the terminal: during yadm encrypt, the standard input is the archive
+  BW_SESSION="$(bw unlock --raw </dev/tty)" || {
+    echo 'Bitwarden is not unlocked. If you are not logged in, run: bw login' >&2
+    exit 1
+  }
+  export BW_SESSION
+  passphrase="$(read_passphrase)" || {
+    echo 'Cannot find the yadm item in Bitwarden.' >&2
+    exit 1
+  }
 }
 exec gpg --batch --passphrase-file <(printf '%s' "$passphrase") "$@"
