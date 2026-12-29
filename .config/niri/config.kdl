@@ -41,7 +41,7 @@ layout {
         proportion 1.0
     }
     focus-ring { off; }
-    // As in GNOME, the border is hardly visible: the active window has the stronger shadow, the others are paler
+    // As in GNOME, the border is hardly visible: the active window has the stronger shadow
     border {
         width 1
         active-color "#34324a"
@@ -90,11 +90,12 @@ window-rule {
     clip-to-geometry true
 }
 
-// Paler over the solid colour of the border. Without draw-border-with-background the wallpaper would shine through
+// Zed draws its own border, corners and shadow; niri adds nothing. The radius is that of Zed's own corners
 window-rule {
-    match is-active=false
-    opacity 0.65
-    draw-border-with-background true
+    match app-id="^dev.zed.Zed$"
+    border { off; }
+    geometry-corner-radius 10
+    clip-to-geometry false
 }
 
 window-rule {
