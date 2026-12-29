@@ -14,8 +14,8 @@ input {
         dwt
         accel-speed 0.32
     }
-    // The mouse focuses a window; the row scrolls when the window is only partly visible
-    focus-follows-mouse
+    // The mouse focuses a window only when it is fully visible, so hovering never scrolls the row
+    focus-follows-mouse max-scroll-amount="0%"
 }
 
 output "eDP-1" {
