@@ -18,6 +18,11 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
 }
 
+// The pointer in the top left corner does not open the overview; four fingers and Super+O still do
+gestures {
+    hot-corners { off; }
+}
+
 output "eDP-1" {
     scale 1.0
 }
