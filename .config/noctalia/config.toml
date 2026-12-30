@@ -78,9 +78,9 @@ position = "left"
 thickness = 38
 scale = 1.15
 capsule_thickness = 0.84
-# Gap and corners follow the windows (gaps and geometry-corner-radius in ~/.config/niri/config.kdl), 2 less at the screen edge
+# Gap and corners follow the windows (gaps and geometry-corner-radius in ~/.config/niri/config.kdl), 4 less at the screen edge
 margin_ends = 6
-margin_edge = 4
+margin_edge = 0
 radius = 4
 concave_edge_corners = false
 shadow = false
