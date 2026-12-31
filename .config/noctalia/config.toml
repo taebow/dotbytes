@@ -70,6 +70,17 @@ temperature_night = 1700
 [battery]
 warning_threshold = 25
 
+# In the corner of the windows: same margin as gaps in ~/.config/niri/config.kdl
+[notification]
+position = "bottom_right"
+offset_x = 6
+offset_y = 6
+
+# Volume, brightness and other indicators: centred, one sixth of the height of a 1200 px screen from the bottom
+[osd]
+position = "bottom_center"
+offset_y = 177
+
 [bar]
 order = ["main"]
 
