@@ -42,6 +42,10 @@ kitty
 firefox
 imv
 
+[korean]
+fcitx5
+fcitx5-hangul
+
 [clipboard]
 wl-clipboard
 

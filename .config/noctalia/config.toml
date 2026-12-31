@@ -209,6 +209,12 @@ color = "secondary"
 vertical_format = "{:%m/%d}"
 tooltip_format = "{:%A %d %B %Y}"
 
+# Tray icons in one colour. In Korean mode the picture is ~/.local/share/icons/hicolor/scalable/apps/fcitx-hangul.svg
+[widget.tray]
+icon_type = "symbolic"
+color = "secondary"
+scale = 0.85
+
 [widget.network]
 show_label = false
 color = "secondary"

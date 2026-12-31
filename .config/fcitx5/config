@@ -1,0 +1,8 @@
+# Korean typing. Super+Space switches (~/.config/niri/config.kdl), so fcitx5 takes no key itself:
+# by default it takes Ctrl+Space from the editors.
+# In the file profile, Layout=us puts the Korean letters on their usual keys and not on their Dvorak places.
+[Hotkey]
+TriggerKeys=
+AltTriggerKeys=
+EnumerateGroupForwardKeys=
+EnumerateGroupBackwardKeys=

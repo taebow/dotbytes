@@ -162,6 +162,8 @@ binds {
     // Stay awake, for talks and films: no lock, no screen off; press again to stop
     Mod+C { spawn "noctalia" "msg" "caffeine-toggle"; }
     Mod+L { spawn "~/.local/bin/lock-screen.sh"; }
+    // Switch between English and Korean; fcitx5 starts by itself at login
+    Mod+Space repeat=false { spawn "fcitx5-remote" "-t"; }
     Mod+Shift+E { quit; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 
@@ -172,7 +174,7 @@ binds {
     // Everything below the bar, without gap or border
     Mod+Shift+M { maximize-window-to-edges; }
     Mod+O repeat=false { toggle-overview; }
-    Mod+Space { toggle-window-floating; }
+    Mod+G { toggle-window-floating; }
     Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
 
     Mod+Left { focus-column-left; }

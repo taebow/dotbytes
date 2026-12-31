@@ -1,0 +1,7 @@
+<!-- Korean typing in the Noctalia bar, instead of the coloured picture of fcitx5-hangul: 가, drawn in lines.
+     The bar cannot colour this one, so it has the secondary colour of ~/.config/noctalia/palettes -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7fd4e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 5h9c0 6-3 11-9 14"/>
+  <path d="M17 3v18"/>
+  <path d="M17 11h4"/>
+</svg>
